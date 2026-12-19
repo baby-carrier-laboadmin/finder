@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finder.baby-carrier-labo.com/sitemap.xml
