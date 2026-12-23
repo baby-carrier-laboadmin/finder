@@ -253,6 +253,13 @@ progress::-moz-progress-bar { background: #789984; }
 .comparison-only {color:#804417;font-weight:650;}
 .card-body, .collection-grid > div {min-width:0;overflow-wrap:anywhere;}
 @media (max-width:400px) { .collection-grid {grid-template-columns:1fr;} }
+.shop-link { background: #000; color: #fff; }
+.shop-link:hover { background: #333; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .3rem; }
+.card-actions button { margin-top: 0; }
+.card-actions .shop-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .52rem .9rem; border: 1px solid #000; border-radius: .65rem; font-weight: 700; text-decoration: none; text-align: center; }
+.reservation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+@media (max-width: 560px) { .reservation-actions { width: 100%; } }
 </style>
 </head>
 <body>
@@ -344,7 +351,10 @@ progress::-moz-progress-bar { background: #789984; }
     <div id="trialNote" class="reservation" hidden>
       <div><h3>気になった抱っこ紐を、梅田の店頭で。</h3>
       <p>試着のご予約は、空き状況を確認してこちらから。</p></div>
+      <div class="reservation-actions">
       <a class="button-link reserve-link" href="https://dakkohimoraboumeda.stores.jp/reserve/honten-ukliyi/4759179" target="_blank" rel="noopener">空き状況・予約</a>
+      <a class="button-link shop-link" href="https://dakkohimoraboumeda.stores.jp/" target="_blank" rel="noopener">オンラインショップはこちら</a>
+      </div>
     </div>
     <p class="muted"><small id="usageNote">月齢をもとに選んだ比較候補です。使用前に、体重・身長・首や腰のすわりなど、メーカーが示す使用条件をご確認ください。</small></p>
     <div class="actions"><button id="edit" type="button">回答に戻る</button><button id="restart" type="button">最初から選び直す</button></div>
@@ -2280,6 +2290,13 @@ function candidateCard(product, {requestedModes = [], featured = false, showMake
   detailsButton.type = 'button';
   detailsButton.setAttribute('aria-label', `${product.name}の商品詳細を見る`);
   detailsButton.addEventListener('click', () => openProductDetails(product));
+  const shopLink = element('a', 'オンラインショップはこちら', 'shop-link');
+  shopLink.href = 'https://dakkohimoraboumeda.stores.jp/';
+  shopLink.target = '_blank';
+  shopLink.rel = 'noopener';
+  shopLink.setAttribute('aria-label', `${product.name}：オンラインショップはこちら`);
+  const cardActions = element('div', '', 'card-actions');
+  cardActions.append(detailsButton, shopLink);
   if (showMaker) {
     const makerLabel = makers.find(([brand]) => brand === (product.brand || product.maker))?.[1];
     if (makerLabel) body.append(element('p', makerLabel, 'muted trial-maker'));
@@ -2298,7 +2315,7 @@ function candidateCard(product, {requestedModes = [], featured = false, showMake
     body.append(element('p', `${positionLabel(product,mode)}の目安　${ageRange(product, mode)}`, 'age-note'));
     if (product.notes?.[mode]) body.append(element('p', product.notes[mode], 'age-note'));
   }
-  body.append(element('p', product.description), element('p', `比べる点　${product.check}`, 'muted'), detailsButton);
+  body.append(element('p', product.description), element('p', `比べる点　${product.check}`, 'muted'), cardActions);
   card.append(productPhoto(product), body);
   return card;
 }
